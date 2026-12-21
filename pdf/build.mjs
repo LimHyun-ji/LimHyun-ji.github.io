@@ -260,6 +260,7 @@ function end(v, total) {
 function html(v) {
   const total = v.slides.length + 3;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8" />
+<title>${esc(v.file)}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" />
 <style>${CSS}</style></head><body>
