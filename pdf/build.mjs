@@ -134,6 +134,18 @@ pre.snip { flex: 0 0 auto; padding: 10px 14px; line-height: 1.55; }
 .cap a { color: #0F7A42; font-weight: 700; }
 .shot { display: block; border-radius: 8px; object-fit: contain; }
 
+/* 버전별 짧은 부록 언급 (표지 · 목차 · 마지막 페이지) */
+.cover .note { margin-top: 18px; font-size: 15px; line-height: 1.55; color: #9fb0a7; border-left: 3px solid #F7845A; padding-left: 12px; max-width: 580px; }
+.cover .note b { color: #e8eee9; }
+.toc .note { margin-top: 12px; display: flex; gap: 12px; align-items: center; padding: 9px 14px; border: 1px dashed #c9d3cd; border-radius: 12px; background: #fff; font-size: 14.5px; color: #34413a; }
+.toc .note .tag { font-size: 12.5px; font-weight: 800; color: #fff; background: #4E5B66; padding: 2px 8px; border-radius: 5px; white-space: nowrap; }
+.toc .note .go { margin-left: auto; color: #0F7A42; font-weight: 700; white-space: nowrap; }
+.end .appx { max-width: 760px; margin: 0 0 34px; padding: 14px 20px; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; text-align: left; background: rgba(255,255,255,.03); }
+.end .appx .h { font-size: 13px; letter-spacing: .1em; font-weight: 800; color: #F7845A; text-transform: uppercase; }
+.end .appx .t { font-size: 18px; font-weight: 800; margin: 6px 0 4px; } .end .appx .t a { border-bottom: 1px solid rgba(34,168,98,.4); }
+.end .appx b { color: #e8eee9; } .end .appx .s { font-size: 14px; color: #9fb0a7; }
+.end .appx ul { margin: 6px 0 0; padding-left: 18px; color: #cfd8d3; font-size: 15px; line-height: 1.6; }
+
 /* 마무리 */
 .end { background: #0d1411; color: #e8eee9; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .end h1 { font-size: 86px; margin: 0; letter-spacing: -2px; }
@@ -160,6 +172,7 @@ function cover(v) {
       <div class="ver">${esc(v.title)} 포트폴리오</div>
       <div class="pitch">${esc(v.pitch)}</div>
       <div class="focus">${v.focus.map(chip).join('')}</div>
+      ${v.coverNote ? `<div class="note">${v.coverNote}</div>` : ''}
       <div class="links"><a href="${SITE}/">웹 포트폴리오 ↗</a><a href="${profile.links.github}">GitHub ↗</a><a href="mailto:${profile.links.email}">${esc(profile.links.email)}</a></div>
     </div>
     <div class="cover-r">
@@ -175,6 +188,8 @@ function groupOf(v, i) {
   return null;
 }
 
+const tocNote = (v) => v.tocNote ? `<a class="note" href="#end"><span class="tag">${esc(v.tocNote.tag)}</span><span>${v.tocNote.text}</span><span class="go">마지막 페이지 →</span></a>` : '';
+
 function toc(v, total) {
   const item = (k, i) => {
     const s = slideOf(v, k);
@@ -186,7 +201,7 @@ function toc(v, total) {
   if (!v.groups) {
     const items = v.slides.map(item).join('');
     return head.replace('__C__', v.slides.length > 10 ? ' compact' : '') + `
-    <ol style="grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(v.slides.length / 2)}, auto)">${items}</ol>${foot(v, 2, total)}</section>`;
+    <ol style="grid-auto-flow: column; grid-template-rows: repeat(${Math.ceil(v.slides.length / 2)}, auto)">${items}</ol>${tocNote(v)}${foot(v, 2, total)}</section>`;
   }
   // 묶음 단위로 왼쪽 열을 채우고(전체의 절반이 넘기 전까지), 나머지는 오른쪽 열
   let i = 0;
@@ -211,7 +226,7 @@ function toc(v, total) {
     rest = rest.slice(col.length);
   }
   return head.replace('__C__', ' grouped' + (nc > 2 ? ' c3' : '') + (v.slides.length > 18 ? ' compact' : '')) + `
-    <div class="cols" style="grid-template-columns: repeat(${nc}, 1fr)">${cols.map((c) => `<div>${c.map((b) => b.html).join('')}</div>`).join('')}</div>${foot(v, 2, total)}</section>`;
+    <div class="cols" style="grid-template-columns: repeat(${nc}, 1fr)">${cols.map((c) => `<div>${c.map((b) => b.html).join('')}</div>`).join('')}</div>${tocNote(v)}${foot(v, 2, total)}</section>`;
 }
 
 // 사례 그림(pdf/assets/fig/*.svg, figures.py 생성)은 인라인으로 넣어 웹 폰트가 적용되게 한다
@@ -253,6 +268,7 @@ function slide(v, k, i, total) {
 function end(v, total) {
   return `<section class="page end" id="end"><div class="eyebrow">Thank you for reading</div><h1>Thank You</h1>
     <p>각 사례의 전체 코드와 영상은 웹 포트폴리오에서 볼 수 있습니다.</p>
+    ${v.endNote ? `<div class="appx"><div class="h">${esc(v.endNote.head)}</div><div class="t"><a href="${v.endNote.url}">${esc(v.endNote.title)} ↗</a></div>${v.endNote.sub ? `<div class="s">${esc(v.endNote.sub)}</div>` : ''}<ul>${v.endNote.items.map((x) => `<li>${x}</li>`).join('')}</ul></div>` : ''}
     <div class="links"><a href="${SITE}/">${SITE.replace('https://', '')} ↗</a><a href="${profile.links.github}">GitHub ↗</a><a href="mailto:${profile.links.email}">${esc(profile.links.email)}</a></div>
     <div style="position:absolute;bottom:22px;font-size:11px;color:#6b7570">${total} / ${total}</div></section>`;
 }
