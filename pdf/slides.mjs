@@ -501,8 +501,7 @@ export const VERSIONS = [
   {
     key: '7_unreal_core', file: '임현지_포트폴리오_UE5_클라이언트_압축',
     label: 'Client · Unreal Engine', title: 'UE5 클라이언트',
-    role: '알트나인 · Sol (UE5 오픈월드 MMORPG) · 2023.01 — 현재',
-    pitch: 'UE5 오픈월드 MMORPG 출시 · 라이브 운영. 멀티플레이 전투 동기화 · 엔진 내부 확장 · 성능 최적화를 원인 측정부터 구조 개선까지 다룹니다.',
+    pitch: 'UE5 MMORPG 출시 · 라이브 운영. 멀티플레이 전투 동기화 · 엔진 내부 확장 · 성능 최적화를 원인 측정부터 구조 개선까지 다룹니다.',
     focus: ['네트워크 동기화', '엔진 툴 확장', '퍼포먼스 최적화', 'World Partition'],
     slides: ['sync', 'vdmodule', 'slate', 'areaPipe', 'hit', 'lod', 'notify', 'areaVis', 'transition', 'network', 'obtain',
       'quest', 'dragclamp'],
