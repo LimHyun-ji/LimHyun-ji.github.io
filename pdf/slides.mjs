@@ -499,6 +499,17 @@ export const VERSIONS = [
       { title: '언리얼 엔진 내부 · 확장', n: 5 }, { title: '성능 분석 · 최적화', n: 4 }, { title: '원인 분석 · 게임 수학', n: 2 }],
   },
   {
+    key: '7_unreal_core', file: '임현지_포트폴리오_UE5_클라이언트_압축',
+    label: 'Client · Unreal Engine', title: 'UE5 클라이언트',
+    pitch: '서버 권위 구조의 전투 동기화부터 엔진 내부 확장 · 오픈월드 레벨 파이프라인 · 성능 최적화까지, 원인을 측정하고 구조로 해결합니다.',
+    focus: ['네트워크 동기화', '엔진 툴 확장', '퍼포먼스 최적화', '런타임 아키텍처'],
+    slides: ['sync', 'vdmodule', 'slate', 'areaPipe', 'hit', 'lod', 'notify', 'areaVis', 'obtain', 'network', 'transition',
+      'quest', 'dragclamp'],
+    cols: 3,
+    groups: [{ title: '핵심 역량', n: 5 }, { title: '엔진 · 최적화 심화', n: 3 }, { title: '원인 분석 · 시스템 설계', n: 3 },
+      { title: '오픈월드 맵 렌더링 · 입력', n: 2 }],
+  },
+  {
     key: '4_engine', file: '임현지_포트폴리오_엔진툴_렌더링최적화',
     label: 'Engine Tools · Rendering Optimization', title: '엔진 툴 · 렌더링 최적화',
     pitch: '에디터 확장과 측정 기반 최적화로, 제작 파이프라인과 런타임 비용을 함께 다룹니다.',
