@@ -428,6 +428,24 @@ GetPartMesh(Part)->SetVisibility(LOD < OptimizeLOD);`,
     photos: { layout: 'row', src: ['projects/areatool/areatool-spawn-area.jpg', 'projects/areatool/areatool-patrol-spawn.jpg'], caption: '실제 화면 — 스폰 반경 와이어 실린더 · 순찰 영역 (선택 시 표시)' },
   },
 
+  squidNet: {
+    title: '언리얼 멀티플레이 동기화 — Run On Server · Multicast',
+    toc: '언리얼 RPC 동기화',
+    tags: ['네트워크 동기화'],
+    thesis: '오징어게임 VR (2021 · 기업 연계 사이드 프로젝트) — 로컬에서만 실행되던 클라이언트 행동을 서버 경유 RPC로 바꿔 전원에게 동기화',
+    url: `${SITE}/side/squid/`,
+    problem: '점수판에서 다른 참가자의 점수를 받아오지 못해 순위를 매길 수 없었고, 클라이언트와 서버의 행동이 어긋남',
+    cause: '클라이언트의 행동이 로컬에서만 이루어지고 서버로 전송되지 않았음',
+    solution: [
+      'Unreal 네트워크 기능을 재검토해 클라이언트 행동을 <b>Run On Server</b> RPC로 서버에서 실행한 뒤 <b>Multicast</b>로 전체에 다시 전송',
+      '<b>OnlineSubsystem</b>으로 다중 호스트 서버 생성 · 검색 · 참여 구현 (Steam VR 연동)',
+      '서버 이름 · 게임 중 여부 · 현재 참여 인원을 구조체 배열로 받아 서버 목록 출력',
+      '참가자 SteamID를 받아 점수 기준 내림차순 스코어보드 구성',
+    ],
+    result: '모든 참가자의 행동과 점수가 동기화되어 순위 표시, 상황별 RPC 사용 기준을 정리',
+    photos: { layout: 'stack', src: ['yt/squid.jpg'], caption: '오징어게임 VR — 멀티플레이 · AI 참가자 (사이드 프로젝트)' },
+  },
+
   areaPipe: {
     title: 'AreaTool 파이프라인 — 검증 체인 · 변경분 반영 · CI',
     toc: 'AreaTool 검증 · CI',
@@ -501,13 +519,18 @@ export const VERSIONS = [
   {
     key: '7_unreal_core', file: '임현지_포트폴리오_UE5_클라이언트_압축',
     label: 'Client · Unreal Engine', title: 'UE5 클라이언트',
-    pitch: '서버 권위 구조의 전투 동기화부터 엔진 내부 확장 · 오픈월드 레벨 파이프라인 · 성능 최적화까지, 원인을 측정하고 구조로 해결합니다.',
+    role: '알트나인 · Sol (UE5 오픈월드 MMORPG) · 2023.01 — 현재',
+    pitch: 'World Partition 기반 오픈월드 MMORPG를 출시하고 라이브 운영하며, 멀티플레이 전투 동기화 · 엔진 내부 확장 · 레벨 파이프라인 · 성능 최적화를 원인 측정부터 구조 개선까지 다룹니다.',
     focus: ['네트워크 동기화', '엔진 툴 확장', '퍼포먼스 최적화', '런타임 아키텍처'],
-    slides: ['sync', 'vdmodule', 'slate', 'areaPipe', 'hit', 'lod', 'notify', 'areaVis', 'obtain', 'network', 'transition',
+    slides: ['sync', 'vdmodule', 'slate', 'areaPipe', 'hit', 'lod', 'notify', 'areaVis', 'transition', 'network', 'squidNet', 'obtain',
       'quest', 'dragclamp'],
     cols: 3,
-    groups: [{ title: '핵심 역량', n: 5 }, { title: '엔진 · 최적화 심화', n: 3 }, { title: '원인 분석 · 시스템 설계', n: 3 },
+    groups: [{ title: '핵심 역량', n: 5 }, { title: '엔진 · 최적화 심화', n: 4 }, { title: '네트워크 · 원인 분석', n: 3 },
       { title: '오픈월드 맵 렌더링 · 입력', n: 2 }],
+    overrides: {
+      sync: { thesis: '멀티플레이 전투에서 패킷 도착 순간이 아닌 몽타주 Notify 시점에 연출을 처리해 서버 · 클라이언트 순서 일치' },
+      areaPipe: { result: '잘못된 데이터를 export 시점에 차단, 소스 컨트롤에는 실제 변경분만 — 배치 툴 개발에 그치지 않고 검증 · CI까지 직접 구축' },
+    },
   },
   {
     key: '4_engine', file: '임현지_포트폴리오_엔진툴_렌더링최적화',

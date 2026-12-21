@@ -21,6 +21,8 @@ const profile = yaml.load(fs.readFileSync(path.join(ROOT, 'content', 'profile.ym
 
 const TONE = { '런타임 아키텍처': '#C9572E', '엔진 툴 확장': '#8A6700', '퍼포먼스 최적화': '#0F7A42', '메모리 최적화': '#2F6A9E',
   '렌더링': '#7A5A93', '애니메이션': '#66630E', '게임 수학': '#B24A22', '네트워크 동기화': '#4E5B66' };
+// 버전별로 공통 사례 문구 일부만 바꿀 때 v.overrides[key]에 바꿀 필드만 넣는다
+const slideOf = (v, k) => ({ ...SLIDES[k], ...(v.overrides?.[k] ?? {}) });
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const chip = (t) => `<span class="chip" style="--c:${TONE[t] ?? '#0F7A42'}">${t}</span>`;
 const code = (src) => hljs.highlight(src, { language: 'cpp' }).value;
@@ -154,7 +156,7 @@ function cover(v) {
     <div class="cover-l">
       <div class="eyebrow">Game Client Developer · UE5 C++</div>
       <h1>임현지</h1>
-      <div class="role">알트나인 · Sol (UE5 MMORPG) · 2023.01 — 현재</div>
+      <div class="role">${esc(v.role ?? '알트나인 · Sol (UE5 MMORPG) · 2023.01 — 현재')}</div>
       <div class="ver">${esc(v.title)} 포트폴리오</div>
       <div class="pitch">${esc(v.pitch)}</div>
       <div class="focus">${v.focus.map(chip).join('')}</div>
@@ -175,7 +177,7 @@ function groupOf(v, i) {
 
 function toc(v, total) {
   const item = (k, i) => {
-    const s = SLIDES[k];
+    const s = slideOf(v, k);
     return `<li><a class="item" href="#s-${k}"><span class="num">${String(i + 1).padStart(2, '0')}</span>
       <span><div class="tt">${esc(s.toc ?? s.title)}</div><div class="th">${esc(s.thesis)}</div></span></a></li>`;
   };
@@ -230,7 +232,7 @@ function visual(s) {
 }
 
 function slide(v, k, i, total) {
-  const s = SLIDES[k];
+  const s = slideOf(v, k);
   const [pl, cl] = s.labels ?? ['문제', '원인'];
   return `<section class="page" id="s-${k}">
     <div class="hd"><span><span class="no">${String(i + 1).padStart(2, '0')} / ${String(v.slides.length).padStart(2, '0')}</span>${groupOf(v, i) ? `<span class="grp-l">${esc(groupOf(v, i))}</span>` : ''}</span><span>${s.tags.map(chip).join('')}</span></div>
