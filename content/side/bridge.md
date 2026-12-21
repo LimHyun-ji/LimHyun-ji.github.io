@@ -21,6 +21,7 @@ links: { git: "https://github.com/LimHyun-ji/VR-Theater", doc: "", video: "https
 - <strong>멀티플레이 :: Steam Server 사용</strong>
   게임 전반을 관리하기 위한 GameInstance에서 OnlineSubsystem모듈을 사용해 적용
   엔진에서 제공하는 인스턴스를 사용하였으며 언리얼 엔진 제공 문서 참고
+  RPC를 이용해 클라이언트와 서버의 행동을 동기화
 - <strong>게임 내 콘텐츠 개발</strong> 
   - 퍼즐 게임- 지도 조각 맞추기
   - 동물과 상호 작용하여 진행에 필요한 아이템 획득

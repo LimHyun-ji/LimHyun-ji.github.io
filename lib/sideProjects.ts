@@ -46,7 +46,7 @@ export const sideProjects: SideProject[] = [
     title: 'Bridge Theater: Red Riding Hood',
     subtitle: '관객 참여형 VR 연극 · 경진대회 우수상',
     engine: 'Unreal / C++',
-    desc: 'Steam 멀티플레이 서버, LiveLink 배우 풀트래킹, VR Expansion 관객 핸드트래킹, Behavior Tree AI를 직접 구현한 관객 참여형 VR 연극.',
+    desc: 'Steam 멀티플레이 서버와 RPC 동기화, LiveLink 배우 풀트래킹, VR Expansion 관객 핸드트래킹, Behavior Tree AI를 직접 구현한 관객 참여형 VR 연극.',
     tags: ['Unreal', 'C++', 'VR', 'LiveLink', 'Behavior Tree'],
     image: '/images/yt/bridge.jpg',
     links: { git: 'https://github.com/LimHyun-ji/VR-Theater', video: 'https://youtu.be/D6_bDRrNd8w' },
