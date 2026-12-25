@@ -108,10 +108,11 @@ def fig_hit():
     b += [T(x0 - 8, Yv(r) + 4, 'r', 14, O, 800, 'end'), T(x0 - 8, Yv(1) + 4, '1', 12, M, 600, 'end'),
           T(x0 - 8, y0 + 4, '0', 12, M, 600, 'end'),
           T(X(us), y0 + 20, 't*', 14, G, 800, 'middle'), T(X(r), y0 + 20, '등속 가정', 12, M, 600, 'middle'),
-          T(x1 + 6, y0 + 20, 't / T', 13, M, 600, 'end'), T(x0 + 6, y1 - 16, 'S(t / T) — 속도 커브의 누적 이동 비율', 12.5, M, 600),
+          T(x1 + 6, y0 + 20, 't / T', 13, M, 600, 'end'), T(x0 + 6, y1 - 16, 'S(t / T): 이동 비율 커브', 12.5, M, 600),
           T(X(0.22), Yv(0.86), '실제 이펙트 (가감속)', 13, G, 700), 
           T(X(0.04), Yv(r) - 8, 'r = d(start, target) / L', 12.5, O, 700),
-          T(X(us) + 10, Yv(r) + 22, '1/60초 간격으로 처음 r에 닿는 시각', 12, G, 600)]
+          T(X(r) + 12, Yv(0.34), 't* : 처음 r에 닿는 시각', 12.5, G, 700),
+          T(X(r) + 12, Yv(0.34) + 18, '1/60초 간격으로 탐색', 12, M, 600)]
     svg('hit', W, H, b)
 
 
@@ -130,8 +131,8 @@ def fig_obtain():
           Ln(*p0, *p1, K, 2.2, arrow=1, ak='k'), C(*p0, 5, '#fff', K, 2), C(*p1, 5, '#fff', O, 2),
           T(p0[0] + 4, p0[1] + 20, 'P(t)', 12.5, K, 700), T(p1[0] - 4, p1[1] - 10, 'P(t + Δt)', 12.5, O, 700, 'end'),
           Ln(cx, cy, qx, qy, G, 1.8), C(qx, qy, 3, G, G), T(qx - 14, qy + 16, 'd', 13, G, 800),
-          T(10, 236, '✗ 점 판정 — 이동 후 위치가 반경 밖이라 놓침', 12.5, O, 700),
-          T(10, 254, '✓ 선분 판정 — d ≤ r 이면 목표로 스냅', 12.5, G, 700)]
+          T(10, 236, '✗ 점 판정: 이동 후 위치가 반경 밖이라 놓침', 12.5, O, 700),
+          T(10, 254, '✓ 선분 판정: d ≤ r 이면 목표 위치로 붙임', 12.5, G, 700)]
     # 오른쪽: Delta 분할
     x, w = 334, 190
     b += [T(x, 40, 'Δt = 0.10초 (히칭)', 13, K, 800), R(x, 50, w, 26, BG_O, o)]
@@ -147,7 +148,7 @@ def fig_obtain():
         cur += ww
     b += [T(x, 160, '0.03초 이하 스텝으로 나눠 적분', 12, K, 600),
           T(x, 182, '스텝 상한 MaxSubSteps = 8', 12, K, 600),
-          T(x, 200, '→ 남는 시간은 버려 루프 방지', 12, M, 600)]
+          T(x, 200, '남는 시간은 버림', 12, M, 600)]
     svg('obtain', W, H, b)
 
 
@@ -292,7 +293,7 @@ def fig_transition():
     W, H = 540, 250
     parts = ['Master', 'Face', 'Torso', 'Helmet', 'Attach']
     x0, pw, gap = 96, 80, 6
-    b = [T(20, 24, '예: 헬멧만 바꾼 경우 — 다시 로드하는 파츠', 13, K, 800),
+    b = [T(20, 24, '헬멧만 바꾼 경우 다시 로드하는 파츠', 13, K, 800),
          T(20, 74, '이전', 14, O, 800),
          T(20, 144, '이후', 14, G, 800)]
     for k, name in enumerate(parts):
@@ -335,7 +336,7 @@ def fig_pocket():
 
 # ─────────────────────────────────────────── 10. LOD 파츠 · 정렬 키
 def fig_lod():
-    W, H = 540, 262
+    W, H = 540, 246
     x0, x1 = 120, 516
     rows = [('Master', True), ('Torso', True), ('Face', False), ('Helmet', False)]
     seg = (x1 - x0) / 4
@@ -352,8 +353,7 @@ def fig_lod():
     b.append(Ln(x0 + seg * 2, 40, x0 + seg * 2, 200, O, 1.6, dash='4 3'))
     b.append(Ln(x0, 206, x1, 206, M, 1.2, arrow=1, ak='m'))
     b.append(T(x1, 222, '거리 →', 11.5, M, 600, 'end'))
-    b += [T(20, 236, '1초 Tick에서 LOD가 바뀐 경우에만 Visibility 갱신', 12, G, 700),
-          T(20, 254, '정렬: 키를 정렬 전 1회 계산 → Lookup O(N log N) → O(N)', 12, B, 700)]
+    b += [T(20, 236, '1초 Tick에서 LOD가 바뀐 경우에만 Visibility 갱신', 12, G, 700)]
     svg('lod', W, H, b)
 
 
@@ -366,21 +366,21 @@ def fig_quest():
         b.append(C(x, yv, r, 'rgba(247,132,90,.25)', O, 1.6))
         b.append(T(x, yv + 4, f'q{i}', 11, O, 800, 'middle'))
     b.append(Ln(176, 94, 206, 94, K, 1.6, arrow=1, ak='k'))
-    b.append(T(191, 122, '÷ World', 10.5, M, 600, 'middle'))
-    b.append(T(191, 135, 'Size', 10.5, M, 600, 'middle'))
+    b.append(T(191, 122, '÷ 월드', 10.5, M, 600, 'middle'))
+    b.append(T(191, 135, '크기', 10.5, M, 600, 'middle'))
     cells = ['x0', 'y0', 'r0', 'x1', 'y1', 'r1', 'x2', 'y2', 'r2']
     cw = 34
     for i, c in enumerate(cells):
         x = 212 + i * cw
         b.append(R(x, 78, cw - 2, 32, [BG_O, BG_G, BG_B][i % 3], [o, g, B][i % 3], 3))
         b.append(T(x + (cw - 2) / 2, 99, c, 11.5, K, 700, 'middle', mono=True))
-    b += [T(212, 68, 'FFloat16 배열 → R16F 텍스처 (1 × 3N)', 12.5, K, 800),
+    b += [T(212, 68, 'FFloat16 배열 → R16F 텍스처 (3N × 1)', 12.5, K, 800),
           T(212, 130, 'CreateTransient(3N, 1, PF_R16F)', 12, K, 600, mono=True),
           T(212, 148, 'Mip Lock · Memcpy · Unlock → UpdateResource', 11.5, M, 600),
           Ln(360, 158, 360, 182, K, 1.6, arrow=1, ak='k'),
           box(212, 188, 306, 58, '머티리얼 (GPU)', 'for i < N → (xᵢ, yᵢ, rᵢ) 원을 직접 그림', BG_G, g, G),
           T(20, 186, '위젯 0개', 14, G, 800), T(20, 206, '퀘스트가 늘어도', 12, M, 600),
-          T(20, 222, 'UI 비용 그대로', 12, M, 600)]
+          T(20, 222, '위젯 수 그대로', 12, M, 600)]
     svg('quest', W, H, b)
 
 
@@ -476,7 +476,152 @@ def fig_weaponfx():
     svg('weaponFx', W, H, b)
 
 
-for f in [fig_weaponfx, fig_slate, fig_areavis, fig_hit, fig_obtain, fig_traj, fig_uiparticle, fig_ray, fig_centroid, fig_minimap, fig_transition,
+# ─────────────────────────────────────────── PDF 전용 흐름 그림
+# 웹용 다이어그램(public/images/diagrams/*.svg)은 가로로 넓어 PDF 칸에서 글자가 5px대로 줄어든다.
+# 같은 내용을 칸 폭(540)에 맞춰 다시 그린 것 — 글자 12.5px 이상 유지.
+def Tag(x, y, s, size=11.5, c=M, a='middle'):
+    """선 위에 얹는 라벨 — 흰 테두리로 선과 겹쳐도 읽히게"""
+    return T(x, y, s, size, c, 600, a).replace('<text ', '<text paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" ')
+
+
+def Arr(x1, y1, x2, y2, c=M, ak='m', dash=None):
+    return Ln(x1, y1, x2, y2, c, 1.5, dash, 1, ak)
+
+
+def fig_sync():
+    W, H = 540, 474
+    cx, sx = 136, 424
+    b = [Ln(cx, 44, cx, H - 8, L, 1.3, '4 5'), Ln(sx, 44, sx, H - 8, L, 1.3, '4 5'),
+         box(cx - 70, 10, 140, 34, 'CLIENT', None, BG_B, B, K, 13), box(sx - 70, 10, 140, 34, 'SERVER', None, BG_B, B, K, 13)]
+
+    def msg(y0, s, back=True):
+        b.append(Arr(sx, y0, cx + 2, y0) if back else Arr(cx, y0, sx - 2, y0))
+        b.append(Tag((cx + sx) / 2, y0 - 7, s, 12, K))
+    msg(76, '1. CastCmd', False)
+    msg(108, '2. SkillCastResultEvt')
+    msg(140, '3. ActionEvt (NotifyInfoList)')
+    rows = [('ActionQueue에서 몽타주 재생', BG_B, B), ('Hit_0 Immediate: 바로 적용', BG_Y, y), ('Hit_1 Lazy: 서버 확인 대기', BG_Y, y), ('Hit_2 Immediate: 바로 적용', BG_Y, y)]
+    for i, (s, fl, st) in enumerate(rows):
+        b += [R(20, 160 + i * 36, 232, 30, fl, st, 6), T(32, 180 + i * 36, s, 12, K, 600)]
+    b += [R(280, 160, 250, 138, BG_O, o, 8), T(405, 184, '시간 동기화', 13, O, 800, 'middle'),
+          T(294, 208, 'SyncGameTime =', 12, K, 700), T(294, 226, 'ServerTime − (RTT/2 + 200ms)', 12, K, 700),
+          T(294, 252, 'RTT가 25ms 이상 바뀔 때만 갱신', 12, M, 600), T(294, 274, '늦게 온 이벤트는 바로 실행', 12, M, 600)]
+    msg(334, '4. LazyHitNotifyEvt (Hit_1)')
+    b += [R(20, 348, 232, 30, BG_Y, y, 6), T(32, 368, 'Hit_1 적용', 12, K, 600)]
+    msg(412, '5. ChangeStatusEffectEvt')
+    msg(446, '6. AttackEndEvt')
+    svg('sync', W, H, b)
+
+
+def fig_notify():
+    W, H = 540, 442
+    x, w = 40, 250
+    cx = x + w / 2
+    steps = [('서버', 'ActionEvt 전송'), ('Entity', '타입에 맞는 액션 조회'), ('AnimInstance', '몽타주 재생'), ('Custom ActionNotify', 'Notify 시점에 실행')]
+    b = []
+    for i, (t, s) in enumerate(steps):
+        yy = 14 + i * 88
+        b.append(box(x, yy, w, 58, t, s, BG_B if i else BG_K, B if i else L, K, 13.5, 12))
+        if i < 3:
+            b.append(Arr(cx, yy + 58, cx, yy + 86))
+    b += [box(370, 102, 156, 58, 'Action Table', '액션별 몽타주', BG_Y, y, K, 13.5, 12),
+          Arr(290, 122, 368, 122), Arr(370, 142, 292, 142, dash='4 3'),
+          Path(f'M{cx},336 V356 H100 V378', M, 1.5, arrow=1, ak='m'), Path(f'M{cx},356 H400 V378', M, 1.5, arrow=1, ak='m'),
+          box(14, 380, 220, 54, 'Notify_Game', '인게임 처리 (FX 등)', BG_G, g, G, 13.5, 12),
+          box(290, 380, 220, 54, 'Notify_Editor', '에디터 프리뷰 처리', BG_O, o, O, 13.5, 12)]
+    svg('notify', W, H, b)
+
+
+def fig_vdmodule():
+    W, H = 540, 452
+    b = [box(20, 10, 270, 54, 'VisualGameData', '액션 · 전투 데이터', BG_K, L, K, 13, 12),
+         Arr(155, 64, 155, 98), Tag(164, 86, '세팅', a='start'),
+         box(20, 100, 270, 58, 'UVisualDataModuleComponent', '모든 Entity에 부착', BG_O, o, K, 13, 12),
+         Arr(290, 129, 350, 129), Tag(319, 120, 'TMap'),
+         box(352, 92, 176, 74, '파츠 SkeletalMesh', ['Master · Face · Torso', 'Helmet · Wing · Cape'], BG_K, L, K, 13, 12),
+         Arr(155, 158, 155, 196), Tag(164, 182, '현재 모듈 보유', a='start'),
+         box(20, 198, 270, 58, 'FVisualDataModuleBase', 'TSharedPtr로 관리 · ModuleCast', BG_B, B, K, 13, 12),
+         Path('M130,256 V280 H115 V304', M, 1.5, arrow=1, ak='m'), Path('M180,256 V280 H396 V304', M, 1.5, arrow=1, ak='m'), Tag(286, 285, '상속'),
+         box(20, 306, 190, 50, 'FVisualDataModulePC', None, BG_B, B, K, 13),
+         box(260, 306, 268, 58, '그 외 타입별 모듈', 'NPC · Spirit · Item · FieldObject · Totem', BG_B, B, K, 13, 12),
+         Arr(115, 356, 115, 388), Tag(124, 377, '소켓 부착', a='start'),
+         box(20, 390, 240, 54, 'FPCModuleAttachment', 'Weapon · Armor · Helmet', BG_G, g, K, 13, 12)]
+    svg('vdmodule', W, H, b)
+
+
+def fig_areapipe():
+    W, H = 540, 452
+    b = [box(20, 10, 230, 50, '레벨에 배치된 액터', None, BG_K, L, K, 13),
+         Arr(135, 60, 135, 86),
+         box(20, 88, 230, 58, '검증자 체인', '실패한 액터는 제외하고 경고', BG_O, o, K, 13, 12),
+         Arr(135, 146, 135, 172),
+         box(20, 174, 230, 54, 'Export 결과', '파일 경로별 JSON 배열', BG_B, B, K, 13, 12),
+         box(290, 174, 230, 54, '기존 파일', 'Level/ · Region/ 아래 *.json', BG_K, L, K, 13, 12),
+         Path('M135,228 V240 H200 V252', M, 1.5, arrow=1, ak='m'), Path('M405,228 V240 H340 V252', M, 1.5, arrow=1, ak='m'),
+         R(20, 254, 500, 34, BG_B, B), T(270, 276, '파일마다 문자열 비교', 13, K, 700, 'middle')]
+    rows = [('내용이 같음', '건너뜀 (체크아웃 · 저장 없음)', BG_K, L), ('내용이 다름', 'FCheckOut 후 저장', BG_G, g),
+            ('새 파일', '저장 후 FMarkForAdd', BG_G, g), ('Export 결과에 없는 기존 파일', 'FDelete', BG_O, o)]
+    for i, (c, a, fl, st) in enumerate(rows):
+        yy = 298 + i * 38
+        b += [R(20, yy, 500, 32, fl, st, 6), T(34, yy + 21, c, 12.5, K, 700), T(506, yy + 21, a, 12.5, K, 600, 'end')]
+    svg('areaPipe', W, H, b)
+
+
+def fig_network():
+    W, H = 540, 396
+    ps = [('서버', 34, 56), ('UNetworkNotiClient', 158, 150), ('UGuildManager', 316, 122), ('CommonUI Widget', 464, 134)]
+    X = [p[1] for p in ps]
+    b = []
+    for n, x, w in ps:
+        b += [Ln(x, 46, x, H - 6, L, 1.3, '4 5'), box(x - w / 2, 10, w, 36, n, None, BG_B, B, K, 12)]
+
+    def msg(yy, i, j, s, dash=None):
+        d = 2 if X[j] > X[i] else -2
+        b.append(Arr(X[i], yy, X[j] - d, yy, dash=dash))
+        mid = (X[i] + X[j]) / 2
+        b.append(Tag(mid, yy - 8, s, 11.5, K))
+    msg(82, 0, 1, 'NotifyEvt 푸시')
+    msg(124, 1, 2, 'OnNotiServerEventReceived()')
+    b += [Path(f'M{X[2]},150 h34 v24 h-32', M, 1.5, arrow=1, ak='m'), Tag(X[2] + 42, 167, '상태 갱신', a='start', c=K)]
+    msg(212, 2, 3, 'OnGuildDonation.Broadcast()', '4 3')
+    msg(254, 3, 2, 'RequestGuildDonation()')
+    msg(296, 2, 1, 'ProcessRequest()')
+    msg(338, 1, 0, '요청')
+    msg(378, 0, 1, '결과 푸시', '4 3')
+    svg('network', W, H, b)
+
+
+def fig_dragclamp():
+    W, H = 540, 452
+    b = [box(140, 6, 260, 52, 'FSlateApplication', '입력 전처리기 등록', BG_B, B, K, 13, 12),
+         Arr(270, 58, 270, 76),
+         box(140, 78, 260, 52, 'FWidgetInputProcessor', '터치 · 마우스 판별', BG_G, g, K, 13, 12),
+         Path('M270,130 V144 H95 V160', M, 1.5, arrow=1, ak='m'), Arr(270, 130, 270, 160), Path('M270,144 H445 V160', M, 1.5, arrow=1, ak='m')]
+    for x, t, s in [(14, 'OnZoom', '핀치 거리 변화 · 휠'), (189, 'OnDrag', '한 손가락 · 마우스'), (364, 'OnClick', '이동 8px 미만')]:
+        b.append(box(x, 162, 162, 54, t, s, BG_K, L, K, 13, 12))
+    b += [Path('M95,216 V230 H230 V244', M, 1.5, arrow=1, ak='m'), Path('M270,216 V244', M, 1.5, arrow=1, ak='m'),
+          box(120, 246, 300, 52, 'URegionMapWidget', 'Zoom() · Drag()로 목표 위치 계산', BG_Y, y, K, 13, 12),
+          Arr(270, 298, 270, 318),
+          box(120, 320, 300, 52, 'GetAdjustMapPos', '배율과 DPI에 맞춰 이동 범위 제한', BG_B, B, K, 13, 12),
+          Arr(270, 372, 270, 392),
+          box(120, 394, 300, 50, 'SetAdjustMapPos', '매 Tick 위치 · 배율 보간', BG_Y, y, K, 13, 12)]
+    svg('dragclamp', W, H, b)
+
+
+def fig_slatestat():
+    # 값은 Slate stat 캡처(optimization/image-20250709-*)에서 읽은 그대로
+    W, H = 540, 168
+    cols = [(300, 'OFF'), (396, 'ON'), (510, '감소')]
+    b = [T(20, 26, 'Global Invalidation 비교 (Windows)', 12.5, K, 800)] + [T(x, 26, s, 12.5, M, 700, 'end') for x, s in cols]
+    rows = [('Total Slate Tick 평균', 2.11, 0.67), ('Total Slate Tick 최대', 3.12, 0.89), ('Draw Window 평균', 1.28, 0.34), ('Draw Window 최대', 1.89, 0.52)]
+    for i, (n, a, c) in enumerate(rows):
+        yy = 62 + i * 30
+        b += [Ln(20, yy - 21, 520, yy - 21, L, 1), T(20, yy, n, 13, K, 600), T(300, yy, f'{a:.2f}ms', 13, O, 700, 'end'),
+              T(396, yy, f'{c:.2f}ms', 13, G, 800, 'end'), T(510, yy, f'{(1 - c / a) * 100:.0f}%', 13, G, 800, 'end')]
+    svg('slateStat', W, H, b)
+
+
+for f in [fig_sync, fig_notify, fig_vdmodule, fig_areapipe, fig_network, fig_dragclamp, fig_slatestat, fig_weaponfx, fig_slate, fig_areavis, fig_hit, fig_obtain, fig_traj, fig_uiparticle, fig_ray, fig_centroid, fig_minimap, fig_transition,
           fig_pocket, fig_lod, fig_quest, fig_editorbone, fig_editormodule]:
     f()
 print('figures ->', OUT, len(os.listdir(OUT)))

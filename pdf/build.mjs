@@ -19,6 +19,10 @@ const pub = (p) => pathToFileURL(path.join(ROOT, 'public', 'images', p)).href;
 const asset = (p) => pathToFileURL(path.join(ROOT, 'pdf', 'assets', p)).href;
 const profile = yaml.load(fs.readFileSync(path.join(ROOT, 'content', 'profile.yml'), 'utf8'));
 
+// Pretendard: npm 패키지(npm i --no-save pretendard)가 있으면 로컬 파일, 없으면 CDN
+const localFont = path.join(ROOT, 'node_modules', 'pretendard', 'dist', 'web', 'static', 'pretendard.css');
+const FONT = fs.existsSync(localFont) ? pathToFileURL(localFont).href : 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';
+
 const TONE = { '런타임 아키텍처': '#C9572E', '엔진 툴 확장': '#8A6700', '퍼포먼스 최적화': '#0F7A42', '메모리 최적화': '#2F6A9E',
   '렌더링': '#7A5A93', '애니메이션': '#66630E', '게임 수학': '#B24A22', '네트워크 동기화': '#4E5B66', 'World Partition': '#2F6A9E' };
 // 버전별로 공통 사례 문구 일부만 바꿀 때 v.overrides[key]에 바꿀 필드만 넣는다
@@ -86,7 +90,7 @@ b { color: #0c1a13; }
 .toc.compact .th { display: none; } .toc.compact li a.item { padding: 10px 14px; align-items: center; }
 .toc.grouped .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; align-items: start; }
 .toc.grouped ol { grid-template-columns: 1fr; }
-.toc.grouped ol { gap: 7px; } .toc.grouped li a.item { padding: 8px 14px; } .toc.grouped .tt { font-size: 16.5px; } .toc.grouped .th { font-size: 13.5px; margin-top: 2px; line-height: 1.4; }
+.toc.grouped ol { gap: 5px; } .toc.grouped li a.item { padding: 5px 14px; } .toc.grouped .tt { font-size: 16.5px; } .toc.grouped .th { font-size: 14px; margin-top: 2px; line-height: 1.4; }
 .toc.grouped .lead { margin-bottom: 10px; } .toc .grp + .grp { margin-top: 12px; }
 .toc .grp + .grp { margin-top: 16px; }
 .toc .gh { font-size: 15px; font-weight: 800; color: #B24A22; letter-spacing: .04em; margin: 0 0 8px 2px; padding-left: 10px; border-left: 3px solid #B24A22; }
@@ -123,14 +127,14 @@ pre .file { display: block; color: #808080; font-style: italic; margin-bottom: 6
 .photos.row { grid-template-columns: 1fr 1fr; }
 .photos.stack { grid-template-columns: 1fr; }
 .photos img { width: 100%; height: auto; display: block; border-radius: 7px; border: 1px solid #e3e9e5; }
-.photos.row img { height: 150px; object-fit: contain; background: #0d1411; }
+.photos.row img { height: 150px; object-fit: contain; background: #f3f5f4; }
 .dia.fig { flex: 0 1 auto; }
 pre.snip { flex: 0 0 auto; padding: 10px 14px; line-height: 1.55; }
 .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .frames img { width: 100%; height: 106px; object-fit: contain; background: #0d1411; border-radius: 7px; border: 1px solid #e3e9e5; }
 .solo .frames { grid-template-columns: 1fr 1fr; } .solo .frames img { height: 150px; } .solo .frames img:first-child { grid-column: 1 / -1; height: 300px; }
 .solo .photos.row { grid-template-columns: 1fr; } .solo .photos.row img { height: 228px; }
-.cap { font-size: 13px; color: #6b7570; display: flex; justify-content: space-between; }
+.cap { font-size: 14px; color: #6b7570; display: flex; justify-content: space-between; }
 .cap a { color: #0F7A42; font-weight: 700; }
 .shot { display: block; border-radius: 8px; object-fit: contain; }
 
@@ -148,7 +152,7 @@ function foot(v, n, total) {
 
 function cover(v) {
   const hist = (profile.history ?? []).map((h) => `<li><span class="per">${esc(h.period)}</span><span><span class="t">${esc(h.title)}</span>
-    ${h.sub ? `<div class="s">${h.sub.split(' · ').map((x) => `<span class="nw">${esc(x)}</span>`).join(' · ')}</div>` : ''}${h.note ? `<div class="n">🏆 ${esc(h.note)}</div>` : ''}</span></li>`).join('');
+    ${h.sub ? `<div class="s">${h.sub.split(' · ').map((x) => `<span class="nw">${esc(x)}</span>`).join(' · ')}</div>` : ''}${h.note ? `<div class="n">${esc(h.note)}</div>` : ''}</span></li>`).join('');
   const cols = ['#B24A22', '#8A6700', '#0F7A42', '#2F6A9E'];
   const stack = (profile.skills ?? []).map((g, i) => `<span class="cat" style="color:${cols[i % 4]}">${esc(g.category)}</span>
     <span>${g.items.map((it) => `<span class="chip" style="--c:${cols[i % 4]}">${esc(it)}</span>`).join('')}</span>`).join('');
@@ -182,7 +186,7 @@ function toc(v, total) {
       <span><div class="tt">${esc(s.toc ?? s.title)}</div><div class="th">${esc(s.thesis)}</div></span></a></li>`;
   };
   const head = `<section class="page toc__C__" id="toc"><div class="eyebrow" style="color:#B24A22">Contents</div><h2>목차</h2>
-    <div class="lead">각 항목을 누르면 해당 장으로 이동합니다. 각 장의 제목은 웹 포트폴리오의 해당 섹션으로 연결됩니다.</div>`;
+    <div class="lead">항목을 누르면 해당 장으로 이동합니다. 각 장의 제목을 누르면 웹 포트폴리오의 상세 설명이 열립니다.</div>`;
   if (!v.groups) {
     const items = v.slides.map(item).join('');
     return head.replace('__C__', v.slides.length > 10 ? ' compact' : '') + `
@@ -251,7 +255,7 @@ function slide(v, k, i, total) {
 }
 
 function end(v, total) {
-  return `<section class="page end" id="end"><div class="eyebrow">Thank you for reading</div><h1>Thank You</h1>
+  return `<section class="page end" id="end"><h1>감사합니다</h1>
     <p>각 사례의 전체 코드와 영상은 웹 포트폴리오에서 볼 수 있습니다.</p>
     <div class="links"><a href="${SITE}/">${SITE.replace('https://', '')} ↗</a><a href="${profile.links.github}">GitHub ↗</a><a href="mailto:${profile.links.email}">${esc(profile.links.email)}</a></div>
     <div style="position:absolute;bottom:22px;font-size:11px;color:#6b7570">${total} / ${total}</div></section>`;
@@ -261,7 +265,7 @@ function html(v) {
   const total = v.slides.length + 3;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8" />
 <title>${esc(v.file)}</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="${FONT}" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" />
 <style>${CSS}</style></head><body>
 ${cover(v)}${toc(v, total)}${v.slides.map((k, i) => slide(v, k, i, total)).join('')}${end(v, total)}
