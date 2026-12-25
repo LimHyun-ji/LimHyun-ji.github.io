@@ -105,7 +105,7 @@ images:
   - 발사 방향을 회전으로 바꾸고, 그 회전으로 Right · Up 축을 돌려 발사 방향에 수직인 기저를 구성
   - 두 축에 랜덤 가중치를 곱해 합성 → 발사 방향과 수직인 평면 위의 무작위 방향
   - 가속이 누적될수록 랜덤 성분이 줄어들어, 처음엔 퍼지고 점점 목표로 수렴하는 곡선 궤적
-  - 피격자와 획득자의 거리에 반비례하는 `CurveDistanceInterpolator`를 곱해, 거리가 멀수록 초기 확산 반경을 크게 설정
+  - 피격자와 획득자의 거리에 반비례하는 `CurveDistanceInterpolator`를 곱해, 거리가 가까울수록 초기 확산 반경을 크게 설정
 
     <img class="diagram fig" src="/images/diagrams/fig-traj.png" alt="궤적 로컬 기저: 발사 방향에 수직인 Right · Up 평면에서 랜덤 확산 방향을 만들고, 거리 보정으로 퍼졌다가 목표로 모이는 곡선" />
 

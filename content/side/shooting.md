@@ -16,7 +16,7 @@ links: { git: "", doc: "", video: "https://youtu.be/Zu2oAUBnlsk" }
 Java로 게임 개발의 구조를 익히기 위해 공부용으로 개발하였습니다.
 ## 💻사용 기술
 <strong>JAVA </strong>
-- <strong>적 객체의 랜덤 생성 및</strong>
+- <strong>적 객체의 랜덤 생성</strong>
 - <strong>Player 키 입력 이벤트</strong>
 - <strong>적 객체와의 상호작용: GUI에 반영</strong>
 - <strong>Audio 시스템 </strong>

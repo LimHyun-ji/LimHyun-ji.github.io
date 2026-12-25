@@ -9,7 +9,7 @@ tagOrder: ["런타임 아키텍처", "엔진 툴 확장", "퍼포먼스 최적�
 
 cases:
   - id: visualdata-structure
-    title: "VisualData 구조 정립 — 데이터 소유 · 생명주기 일원화"
+    title: "VisualData — 흩어진 외형 데이터 참조를 모듈 한 곳으로 정리"
     summary: "모든 Entity가 외형 데이터를 각자 참조해 생명주기가 흩어진 구조를, 타입별 Module이 필요한 데이터만 할당하고 생명주기는 ModuleComponent 한 곳에서 관리하도록 정리"
     tags: ["런타임 아키텍처"]
     link: "/projects/visualdata/#case-allocating"

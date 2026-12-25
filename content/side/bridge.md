@@ -15,7 +15,7 @@ links: { git: "https://github.com/LimHyun-ji/VR-Theater", doc: "", video: "https
 <br><strong>배우의 실시간 모션 트래킹과 관객의 상호작용</strong>을 통해 이야기를 진행하는 관객 참여형 VR 연극입니다. 코로나로 인해 침체된 연극 시장을 활성화하고자 하는 방안으로 제시하였으며 모델러, 기획자와 협업하는 방법을 배우고 모션트래킹 및 VR 기술을 경험하는 계기가 되었습니다. 관객은 조력자로서 극에 참여하고 배우의 주도 하에 각종 미니 이벤트 수행을 하며 스토리를 진행할 수 있습니다.
 ## 📚프로젝트 자료
 ↘️클릭 시 원본 링크로 이동합니다
-[Git Repositiry](https://github.com/LimHyun-ji/VR-Theater)
+[Git Repository](https://github.com/LimHyun-ji/VR-Theater)
 ## 💻담당 업무 및 해당 업무에서 사용된 기술
 <strong>Unreal Engine 블루프린트 80/ C++ 20</strong>
 - <strong>멀티플레이 :: Steam Server 사용</strong>

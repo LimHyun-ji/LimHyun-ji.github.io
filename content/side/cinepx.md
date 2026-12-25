@@ -11,7 +11,7 @@ tags: ["Unity", "Cinemachine", "RenderTexture", "Optimization"]
 links: { git: "https://github.com/LimHyun-ji/AppleBox", doc: "https://www.miricanvas.com/ko/v/11mrvoy", video: "https://youtu.be/aKcv3BfkqDQ" }
 ---
 ## 프로젝트 소개
-오픈월드형 RPG 원신을 모작한 프로젝트로, 플로우를 사용하기 위해 던전 형식을 차용했습니다. 기본에 충실한 움직임을 모두 구현하고자 노력하였으며, GameManager를 통해 던전의 전반적인 Flow를 관리하였습니다. 원소 및 다중 캐릭터를 사용하는 원작의 특성을 반영하였으며 각 원소는 자연물과도 상호작용이 가능하며, 다중 캐릭터의 경우 상속을 통해 공통 기능과 캐릭터별 특성을 구현했습니다.
+메타버스 공간에 여러 대의 카메라를 설치하고 영상을 녹화하는 영화 촬영 플랫폼입니다. 카메라 미리보기와 전환, 타임라인에 따라 카메라를 블렌딩하는 기능을 구현했습니다. 카메라가 늘어나면서 떨어진 프레임은 그래픽 최적화로 개선했습니다.
 ## 📚프로젝트 자료
 ↘️클릭 시 원본 링크로 이동합니다
 ### [코드 분석 및 기술소개서](https://www.miricanvas.com/ko/v/11mrvoy)
@@ -30,7 +30,7 @@ links: { git: "https://github.com/LimHyun-ji/AppleBox", doc: "https://www.mirica
 - <strong>그래픽 최적화</strong>
   - Static 체크
   - Light baking
-  - Occulusion Culling 
+  - Occlusion Culling 
 - <strong>UnityWebRequest 를 통한 Http 통신 </strong>
   - 서버와 통신을 통해 데이터 주고 받기 outPut에서 Key값으로 원하는 데이터 추출
 ## 📝프로젝트를 진행하며 배운 점📝

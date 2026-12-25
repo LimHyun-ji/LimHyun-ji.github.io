@@ -17,11 +17,11 @@ tags: ["런타임 아키텍처", "메모리 최적화", "렌더링"]
 
 <div class="cases">
   <div class="case">
-    <p class="case-title">구조 정립을 통한 전역 데이터 참조 문제 해결</p>
+    <p class="case-title">흩어진 외형 데이터 참조를 모듈 한 곳으로 정리</p>
     <dl>
-      <dt>문제</dt><dd>모든 Entity가 VD 데이터를 각자 산발적으로 참조하여 생명주기가 관리되지 않던 구조</dd>
+      <dt>문제</dt><dd>모든 Entity가 VD 데이터를 각자 참조해, 언제 만들어지고 사라지는지 관리되지 않음</dd>
       <dt>해결</dt><dd>Module 시스템에서 각 Entity 타입별 Apply Module을 정의 후 필요한 컴포넌트에 데이터만 할당(필요 시 WeakPtr), 생명주기는 모듈 한 곳에서 관리</dd>
-      <dt>결과</dt><dd>불필요한 전체 VD 데이터 참조 제거, 생명주기 관리를 ModuleComponent에서 일원화</dd>
+      <dt>결과</dt><dd>불필요한 전체 VD 데이터 참조 제거, 생명주기는 ModuleComponent 한 곳에서 관리</dd>
     </dl>
     <a class="case-more" href="#case-allocating">자세히 ↓</a>
   </div>
@@ -38,10 +38,10 @@ tags: ["런타임 아키텍처", "메모리 최적화", "렌더링"]
 
 ## 개요
 
-- 외형 하드코딩 배제 → 데이터(VisualGameData)로 모듈을 생성·적용하는 데이터 주도 구조
+- 외형을 코드에 하드코딩하지 않고, 데이터(VisualGameData)로 모듈을 생성 · 적용
 - 모든 Entity 공통 단일 컴포넌트(`UVisualDataModuleComponent`)가 로드·적용·정리를 담당
-- 전투 액션(몽타주 · ActionNotify)은 [전투 시스템 페이지](/projects/combat/), 에디터 저작 툴 · 데이터 export는 [VisualData 에디터 & Commandlet 페이지](/projects/visualdata-editor/)에서 다룹니다
-- 외형 데이터가 지정하는 **스텐실 값 체계**는 [렌더링 페이지](/projects/rendering/#case-stencil)에서 다룹니다
+- 전투 액션(몽타주 · ActionNotify)은 [전투 시스템 페이지](/projects/combat/), 에디터 저작 툴 · 데이터 export는 [VisualData 에디터 & Commandlet 페이지](/projects/visualdata-editor/) 참고
+- 외형 데이터가 지정하는 **스텐실 값 체계**는 [렌더링 페이지](/projects/rendering/#case-stencil) 참고
 
 <img class="diagram" src="/images/diagrams/visualdata-flow.svg" alt="VisualData 구성 구조: VisualGameData→UVisualDataModuleComponent(파츠 맵·현재 모듈 보유)→FVisualDataModuleBase 상속(PC·NPC·Spirit·Item·FieldObject·Totem)→FPCModuleAttachment 소켓 부착" />
 

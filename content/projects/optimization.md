@@ -24,8 +24,8 @@ tags: ["퍼포먼스 최적화", "메모리 최적화", "렌더링"]
     <p class="case-title">UObject Max Exceed Crash</p>
     <dl>
       <dt>문제</dt><dd>List View 아이템이 많은 경우 인게임 액터 등 UObject의 한계 수량에 도달해 크래시(모바일 빈번)</dd>
-      <dt>해결</dt><dd>Actor Pooling으로 재사용성 향상 및 풀스크린 진입 시 명시적 GC</dd>
-      <dt>결과</dt><dd>UObject 생성 재사용을 통해 구조적 차단</dd>
+      <dt>해결</dt><dd>Actor Pooling으로 액터를 재사용하고, 풀스크린 진입 시 명시적 GC</dd>
+      <dt>결과</dt><dd>액터를 재사용해 UObject가 한계 수량까지 늘지 않게 함</dd>
     </dl>
     <a class="case-more" href="#case-pooling-crash">자세히 ↓</a>
   </div>

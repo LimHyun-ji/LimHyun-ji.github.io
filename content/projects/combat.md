@@ -56,7 +56,7 @@ tags: ["네트워크 동기화", "애니메이션", "게임 수학"]
 
 - 에디터에서 재생한 ActionNotify가 인게임과 다르게 동작하는 문제 → Notify 재생을 Simulator 객체(Has-A)에 맡겨 에디터도 인게임과 같은 경로로 실행
 - 처리를 `Notify_Game`(인게임) / `Notify_Editor`(에디터 프리뷰)로 나눠, 인게임 로직이 에디터 전용 코드에 의존하지 않음
-- VisualData 툴과 전투 모듈을 일원화 → 서버 유무와 관계없이 같은 몽타주 · Notify 동작
+- VisualData 툴과 전투 모듈의 재생 경로를 하나로 맞춤 → 서버 유무와 관계없이 같은 몽타주 · Notify 동작
 
 ### 전투 서버 동기화 — ActionNotify Begin 시점 처리
 

@@ -11,10 +11,10 @@ tags: ["Unreal", "C++", "AI Behavior", "Destructible", "FPS RPG"]
 links: { git: "https://github.com/LimHyun-ji/Space-To-Journey", doc: "", video: "https://youtu.be/xfQBWUyWXu8" }
 ---
 ## 프로젝트 소개
-<br><strong>우주와 행성을 탐험하며 전투와 퀘스트 진행을 통해 성장하는 FPS RPG 게임</strong>입니다.  Ureal  엔진 내  블루프린트 사용을 최소화하고 C++을 중점적으로 사용하여 제작했으며 AI 행동패턴 및 캐릭터 기능 구현에 집중했습니다. 
+<br><strong>우주와 행성을 탐험하며 전투와 퀘스트 진행을 통해 성장하는 FPS RPG 게임</strong>입니다. Unreal 엔진 내 블루프린트 사용을 최소화하고 C++을 중점적으로 사용하여 제작했으며 AI 행동패턴 및 캐릭터 기능 구현에 집중했습니다. 
 ## 📚프로젝트 자료
 ↘️클릭 시 원본 링크로 이동합니다
-[Git Repositiry](https://github.com/LimHyun-ji/Space-To-Journey)
+[Git Repository](https://github.com/LimHyun-ji/Space-To-Journey)
 ## 💻담당 업무 및 해당 업무에서 사용된 기술
 <strong>Unreal Engine C++ 80/ Blueprint 20</strong>
 행성 파트 담당
@@ -34,7 +34,7 @@ links: { git: "https://github.com/LimHyun-ji/Space-To-Journey", doc: "", video: 
     공격: 플레이어의 위치를 추적하여 추격함
     복귀: 플레이어와의 거리가 멀어지면 초기 생성 위치로 복귀
 - <strong>플레이어 전투 기능 및 스킬 </strong>
-  애니메이션 블루프린트 및 블랜드 이용해 상황에 따른 자연스러운 움직임 구현
+  애니메이션 블루프린트 및 블렌드를 이용해 상황에 따른 자연스러운 움직임 구현
   MP값에 따라 스킬 사용 가능
   슈팅 및 근거리 공격 가능
 - <strong>플레이어 UI </strong>
@@ -43,4 +43,4 @@ links: { git: "https://github.com/LimHyun-ji/Space-To-Journey", doc: "", video: 
 ## 📝프로젝트를 진행하며 배운 점📝
 <div class="callout"><span class="ci">💡</span> <strong>AI 행동 패턴 구현 및 모델링<br><br></strong>AI 행동 패턴을 구현할 때 각 적 객체에 필요한 기능 및 속성을 모델링해 행동 패턴을 작성했습니다. 효율적이고 확장성 있는 코드를 위해 공통된 기능은 묶어 상위 클래스로 설정하였고 적 객체마다 하위 클래스를 생성해 변경되는 코드와 새로운 기능을 추가할 수 있었습니다.<br>이를 통해 개념적으로 알고 있던 오버로딩, 오버라이딩의 개념 및 추상화, 상속의 개념을 정확히 이해하고 사용할 수 있는 계기가 되었습니다.</div>
 ## 👾추가할 개발 사항👾-진행 중
-<div class="callout"><span class="ci">💡</span> 플레이어가 무기를 바꾸며 칼, 화살 등의 다양한 근거리, 원거리 무기를 사용할 수 있을 것<br>근접 전투가 가능한 AI적 캐릭터를 자연스럽게 구현할 것<br>IK시스템을 사용하여 지형에 따라 자연스러운 애니메이션이 가능할 것<br>기존 인벤토리 및 Sace Load 시스템을 재구성할 것<br>행성 내부에 존재하는 NPC에게 퀘스트를 받고 수행할 수 있을 것(해당 퀘스트는 UI를 통해 열람 가능할 것)</div>
+<div class="callout"><span class="ci">💡</span> 플레이어가 무기를 바꾸며 칼, 화살 등의 다양한 근거리, 원거리 무기를 사용할 수 있을 것<br>근접 전투가 가능한 AI적 캐릭터를 자연스럽게 구현할 것<br>IK시스템을 사용하여 지형에 따라 자연스러운 애니메이션이 가능할 것<br>기존 인벤토리 및 Save Load 시스템을 재구성할 것<br>행성 내부에 존재하는 NPC에게 퀘스트를 받고 수행할 수 있을 것(해당 퀘스트는 UI를 통해 열람 가능할 것)</div>

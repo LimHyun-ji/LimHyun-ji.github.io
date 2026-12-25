@@ -27,7 +27,7 @@ images:
     <p class="case-title">월드맵 텍스처 메모리 최적화</p>
     <dl>
       <dt>문제</dt><dd>월드맵 전체를 고해상도 한 장으로 올리면 모바일 메모리 예산 초과</dd>
-      <dt>해결</dt><dd>필요한 영역만 동적 로딩 → 라이브에서 타일 단위로 고도화 R&D</dd>
+      <dt>해결</dt><dd>필요한 영역만 동적 로딩 → 라이브에서는 타일 단위로 나눠 불러오는 방식 R&D</dd>
       <dt>결과</dt><dd>화면에 필요한 텍스처만 메모리에 유지</dd>
     </dl>
     <a class="case-more" href="#case-worldmap-memory">자세히 ↓</a>
@@ -118,7 +118,7 @@ images:
 <img class="diagram" src="/images/diagrams/worldmap-input.svg" alt="월드맵 입력 흐름: FSlateApplication에 등록한 FWidgetInputProcessor가 터치 · 마우스를 판별해 OnZoom(핀치 거리 변화 · 휠), OnDrag(한 손가락 · 마우스 누름 이동), OnClick(이동 8 이하 · 핀치 아님)으로 전달하고, URegionMapWidget의 Zoom · Drag가 GetAdjustMapPos로 이동 범위를 Clamp한 뒤 SetAdjustMapPos가 Tick마다 RenderTranslation · Scale을 보간" />
 
 - 모바일과 PC를 <strong>모두 대응</strong>하기 위해 <strong>InputProcessor 기반</strong>으로 설계
-- 플랫폼별 입력 분기를 입력 처리 계층으로 일원화해 <strong>확대 · 드래그</strong> 조작 제공
+- 플랫폼별 입력 분기를 입력 처리 계층 한 곳에 모아 <strong>확대 · 드래그</strong> 조작 제공
 - <strong>Slate 입력 전처리기로 등록</strong>
   - 위젯보다 먼저 터치 · 마우스 이벤트를 받아 줌 / 드래그 / 클릭 델리게이트로 변환
 - <strong>핀치 줌 · 휠 줌의 OnZoom 공통 처리</strong>
@@ -159,7 +159,7 @@ images:
 
 - <strong>월드맵 전체를 고해상도 한 장으로 상시 메모리에 올리면 모바일 메모리 예산을 넘는 문제</strong>
 - 그리려는 영역만 <strong>고해상도 이미지로 동적 로딩</strong>
-- 이를 타일 단위로 세분화해 확대 수준에 맞는 해상도의 타일만 불러오도록 고도화 (라이브 콘텐츠 고도화 참고)
+- 이를 타일 단위로 더 잘게 나눠, 확대 수준에 맞는 해상도의 타일만 불러오도록 개선
 - <strong>Region별 이미지를 Soft 참조로 보유</strong>
   - Region 에셋은 월드맵 · 미니맵 이미지를 `TSoftObjectPtr`로만 들고, 해당 Region을 열 때 로드
 
