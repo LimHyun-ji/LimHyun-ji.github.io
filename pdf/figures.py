@@ -340,7 +340,7 @@ def fig_lod():
     x0, x1 = 120, 516
     rows = [('Master', True), ('Torso', True), ('Face', False), ('Helmet', False)]
     seg = (x1 - x0) / 4
-    b = [T(20, 24, 'Torso LOD 기준 파츠 표시 (OptimizeLOD = 2)', 12.5, K, 800)]
+    b = [T(20, 24, 'Torso LOD 기준 파츠 표시 (갑옷, OptimizeLOD = 2)', 12.5, K, 800)]
     for i in range(4):
         b.append(T(x0 + seg * i + seg / 2, 48, f'LOD {i}', 12, M, 700, 'middle'))
     for r, (name, keep) in enumerate(rows):
