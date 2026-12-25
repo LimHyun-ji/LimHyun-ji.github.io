@@ -28,7 +28,7 @@ cases:
 
   - id: hit-timing
     title: "피격 연출 타이밍"
-    summary: "판정은 서버가 확정하고, 피격 연출 지연은 이펙트와 같은 속도 커브를 참조해 이펙트가 닿는 순간에 표시"
+    summary: "판정은 서버가 확정하고, 피격 연출 지연은 이펙트와 같은 이동 비율 커브를 참조해 이펙트가 닿는 순간에 표시"
     tags: ["네트워크 동기화", "게임 수학"]
     link: "/projects/combat/#case-hit-delay"
 

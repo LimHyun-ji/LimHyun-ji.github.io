@@ -27,8 +27,8 @@ tags: ["네트워크 동기화", "애니메이션", "게임 수학"]
   <div class="case">
     <p class="case-title">피격 연출과 이펙트 시점 불일치</p>
     <dl>
-      <dt>문제</dt><dd>피격 지연을 진행 방향 투영 · 등속으로 계산해, 속도 커브로 가감속하는 이펙트와 시점이 어긋남</dd>
-      <dt>해결</dt><dd>지연 계산이 이펙트와 같은 속성(속도 커브)을 참조하도록 변경</dd>
+      <dt>문제</dt><dd>피격 지연을 진행 방향 투영 · 등속으로 계산해, 이동 비율 커브로 가감속하는 이펙트와 시점이 어긋남</dd>
+      <dt>해결</dt><dd>지연 계산이 이펙트와 같은 속성(이동 비율 커브)을 참조하도록 변경</dd>
       <dt>결과</dt><dd>이펙트가 닿는 순간에 피격 연출 표시(연출 시점 동기화)</dd>
     </dl>
     <a class="case-more" href="#case-hit-delay">자세히 ↓</a>
@@ -69,18 +69,18 @@ tags: ["네트워크 동기화", "애니메이션", "게임 수학"]
 
 <div id="case-hit-delay" class="case-anchor"></div>
 
-### 피격 연출 지연 — 이펙트 속도 커브 기준 표시 시점
+### 피격 연출 지연 — 이펙트 이동 비율 커브 기준 표시 시점
 
-<img class="diagram fig" src="/images/diagrams/fig-hit.png" alt="피격 타이밍 역산: 이펙트 속도 커브의 누적 이동 비율 S(t/T)가 거리 비율 r = d(start, target) / L에 처음 닿는 시각 t*를 1/60초 간격으로 찾음. 등속 가정과의 차이 비교" />
+<img class="diagram fig" src="/images/diagrams/fig-hit.png" alt="피격 타이밍 역산: 이펙트의 이동 비율 커브 S(t/T)가 거리 비율 r = d(start, target) / L에 처음 닿는 시각 t*를 1/60초 간격으로 찾음. 등속 가정과의 차이 비교" />
 
 - 관통 · 확산 스킬도 Hit Notify 한 번에 대상 전원이 같은 프레임에 맞아, 투사체가 지나가는 느낌이 없었음<br>
 -> 판정은 서버가 확정했으므로 맞은 시각은 그대로 두고, 대상별로 <strong>표시 시각만</strong> 지연하도록 개선
-- 이펙트(Moving 파티클)는 속도 커브로 가감속해 시점이 어긋남 <br>
- -> 지연 계산이 이펙트와 같은 속도 커브를 참조하도록 변경
+- 이펙트(Moving 파티클)는 이동 비율 커브로 가감속해 시점이 어긋남 <br>
+ -> 지연 계산이 이펙트와 같은 이동 비율 커브를 참조하도록 변경
 - 커브가 단조롭지 않을 수 있어 이분 탐색 대신 1/60초 간격 선형 탐색으로 "처음 도달" 시각을 찾음 (정밀도)
 
   ```cpp
-  // 속도 커브에서 "타깃까지 이동 비율 r"에 처음 도달하는 시각 t*를 역산
+  // 이동 비율 커브에서 "타깃까지 이동 비율 r"에 처음 도달하는 시각 t*를 역산
   const float Duration = PathDuration / PlayRate;                          // 공격 속도 반영
   const float r = FMath::Min(FVector::Dist2D(Start, Target) / FVector::Dist2D(Start, End), 1.0);
 

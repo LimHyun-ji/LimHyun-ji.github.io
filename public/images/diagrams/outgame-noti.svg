@@ -15,7 +15,7 @@
 <rect x="561" y="52" width="155" height="38" rx="8" fill="#dbe9ff" stroke="#3b6fb0" stroke-width="1.5"/>
 <text x="638.5" y="75.0" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">CommonUI Widget</text>
 <line x1="83.0" y1="108.0" x2="266.0" y2="108.0" stroke="#7787a2" stroke-width="1.4" marker-end="url(#arrow)"/>
-<text x="174.5" y="102.0" text-anchor="middle" font-size="10.5" fill="#475569">NotifyEvt 푸시 (WebSocket)</text>
+<text x="174.5" y="102.0" text-anchor="middle" font-size="10.5" fill="#475569">NotifyEvt 푸시</text>
 <line x1="266.0" y1="154.0" x2="458.5" y2="154.0" stroke="#7787a2" stroke-width="1.4" marker-end="url(#arrow)"/>
 <text x="362.2" y="148.0" text-anchor="middle" font-size="10.5" fill="#475569">OnNotiServerEventReceived()</text>
 <path d="M 458.5 200.0 h 46 v 20 h -46" fill="none" stroke="#7787a2" stroke-width="1.4" marker-end="url(#arrow)"/>

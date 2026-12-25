@@ -322,7 +322,7 @@ emit("optimization-map", "퍼포먼스 최적화 — 기법 한눈에", opt_node
 emit_seq("outgame-noti", "아웃게임 — 서버 Noti → Manager → UI (Manager 패턴)",
   ["서버", "UNetworkNotiClient", "UGuildManager", "CommonUI Widget"],
   [
-    {"frm":"서버","to":"UNetworkNotiClient","label":"NotifyEvt 푸시 (WebSocket)"},
+    {"frm":"서버","to":"UNetworkNotiClient","label":"NotifyEvt 푸시"},
     {"frm":"UNetworkNotiClient","to":"UGuildManager","label":"OnNotiServerEventReceived()"},
     {"frm":"UGuildManager","to":"UGuildManager","label":"상태 갱신 (GuildNotify)"},
     {"frm":"UGuildManager","to":"CommonUI Widget","label":"OnGuildDonation.Broadcast()","ret":True},
