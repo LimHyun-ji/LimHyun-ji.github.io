@@ -132,7 +132,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <TableOfContents headings={headings} />
       </div>
 
-      <Link className="back bottom" href="/#projects">← 프로젝트 목록으로</Link>
+      <Link className="back bottom" href="/#sol">← 프로젝트 목록으로</Link>
       <Mermaid />
       <CodeToggle />
     </article>

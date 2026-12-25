@@ -32,7 +32,7 @@ tags: ["런타임 아키텍처", "메모리 최적화", "렌더링"]
       <dt>해결</dt><dd>UObject 대신 TSharedPtr 기반 경량 객체로 전환</dd>
       <dt>결과</dt><dd>Module이 UObject 개수 · GC 추적 대상에서 빠져 경량화</dd>
     </dl>
-    <a class="case-more" href="#case-attachment">자세히 ↓</a>
+    <a class="case-more" href="#case-light-module">자세히 ↓</a>
   </div>
 </div>
 
@@ -66,6 +66,8 @@ tags: ["런타임 아키텍처", "메모리 최적화", "렌더링"]
       TSharedPtr<FStreamableHandle> LoadAssets(const TArray<FSoftObjectPath>& Assets, FStreamableDelegate&& OnLoaded);
   };
   ```
+
+<div id="case-light-module" class="case-anchor"></div>
 
 - <strong>타입별 모듈 + 경량 폴리모피즘</strong>
   - `UObject` 대신 `TSharedPtr` 경량 모듈 채택 — 대량 Entity 생성 · GC 등록 · 추적 비용 회피

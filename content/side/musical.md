@@ -21,4 +21,4 @@ MySQL 데이터 자료 및 JDBC 내 검색 기능 담당
   - Statement : 정적인 쿼리문을 동작 시 사용
   - Prepared Statement: 파라미터 값을 입력 받는 동적인 쿼리문 동작 시 사용
 ## 📝프로젝트를 진행하며 배운 점📝
-<div class="callout"><span class="ci">💡</span> MySQL 데이터베이스와 JDBC의 연동을 통해 프로그램에서 쿼리문을 어떻게 데이터베이스로 전달하고, 또 받아오는지 구조와 원리를 파악할 수 있었습니다. 특히 Statement의 경우 사용자가 고의로 쿼리문에 영향을 주는 검색어를 입력하였을 때, 오류가 발생하거나 보안 취약점이 발생할 수 있다는 점을 고려해 Prepared Statement를 이용해서 이를 방지하였습니다.</div>
+<div class="callout"><span class="ci">💡</span> MySQL 데이터베이스와 JDBC를 연동하면서 프로그램이 쿼리문을 데이터베이스로 어떻게 전달하고 결과를 받아오는지 구조와 원리를 파악했습니다. 특히 Statement는 사용자가 고의로 쿼리문에 영향을 주는 검색어를 입력하면 오류나 보안 취약점이 발생할 수 있어, Prepared Statement를 이용해 방지했습니다.</div>

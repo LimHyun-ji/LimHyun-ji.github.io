@@ -30,4 +30,4 @@ links: { git: "", doc: "https://www.miricanvas.com/ko/v/11mt76t", video: "https:
   - Room을 생성할 당시 필요한 정보들을 Hash Table로 Key-Value 형태로 저장
 - <strong>아바타 커스터마이징 </strong>
 ## 📝프로젝트를 진행하며 배운 점📝
-<div class="callout"><span class="ci">💡</span> <strong>데이터 구조화 작업<br><br></strong>꾸민 방에 대한 정보가 유지되어야 하기 때문에 Firebase를 통해 데이터 정보를 서버에 저장하였습니다. 하지만 저장된 데이터를 불러오는 과정에서 데이터 구조를 부정확하게 불러와 불필요한 데이터가 로드되는 경우가 발생했습니다. 이때, Json형태로 저장된 정보의 Key-Value값 구조를 정확히 이해하고 파악하여 해결할 수 있었습니다. 다음과 같은 과정을 통해 데이터 수신, 전송에 있어서 중요한 점과 Json데이터 구조를 명확히 이해할 수 있었습니다.</div>
+<div class="callout"><span class="ci">💡</span> <strong>데이터 구조화 작업<br><br></strong>꾸민 방의 정보가 유지되어야 해서 Firebase로 데이터를 서버에 저장했습니다. 하지만 저장된 데이터를 불러올 때 데이터 구조를 부정확하게 읽어 불필요한 데이터가 로드되는 경우가 있었습니다. Json 형태로 저장된 정보의 Key-Value 구조를 다시 확인해 해결했습니다. 이 과정에서 데이터를 주고받을 때 중요한 점과 Json 데이터 구조를 명확히 이해하게 됐습니다.</div>

@@ -33,5 +33,5 @@ links: { git: "https://github.com/LimHyun-ji/VR-Theater", doc: "", video: "https
 - <strong>AI - Behavior Tree 사용</strong>
   관객의 상호작용에 의한 변수 값에 따라 행동 패턴 수행
 ## 📝프로젝트를 진행하며 배운 점📝
-<div class="callout"><span class="ci">💡</span> <strong>새로운 기술(실시간 모션 트래킹 및 핸드 트래킹) 적용<br><br></strong>처음 접하는 기술을 접목하기 위해 엔진 내에서 제공하는 플러그인과, 다른 개발자들이 오픈 소스로 배포한 플러그인을 추가하며 엔진 내 기능을 확장시킬 수 있었습니다. 새로운 기술을 접하고 콘텐츠 내에서 구현하는 과정에서 어떤 식으로 정보를 취득하고 적용하는지 공부하는 계기가 되었습니다.</div>
-<div class="callout"><span class="ci">💡</span> <strong>타 분야의 기술자들과 협업<br></strong><br>기술 설명, UI 요구 사항 등을 문서로 작성하여 소통하였습니다. 모델러와의 협업을 위해 WBS를 작성해 콘텐츠 개발 일정을 조율하였으며 개발 플로우차트를 작성해 콘텐츠의 전반적인 흐름을 쉽게 이해하도록 전달하였습니다.</div>
+<div class="callout"><span class="ci">💡</span> <strong>새로운 기술(실시간 모션 트래킹 및 핸드 트래킹) 적용<br><br></strong>처음 접하는 기술이라 엔진에서 제공하는 플러그인과 다른 개발자들이 오픈 소스로 배포한 플러그인을 추가해 엔진 기능을 확장했습니다. 새로운 기술의 정보를 어떻게 찾고 콘텐츠에 적용하는지 구현하면서 배웠습니다.</div>
+<div class="callout"><span class="ci">💡</span> <strong>타 분야의 기술자들과 협업<br></strong><br>기술 설명, UI 요구 사항 등을 문서로 작성해 소통했습니다. 모델러와는 WBS로 콘텐츠 개발 일정을 조율했고, 콘텐츠의 전반적인 흐름은 쉽게 이해할 수 있도록 개발 플로우차트로 전달했습니다.</div>

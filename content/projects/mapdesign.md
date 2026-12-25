@@ -92,7 +92,7 @@ images:
 <img class="diagram fig" src="/images/diagrams/fig-quest.png" alt="퀘스트 R16F 텍스처 인코딩: 퀘스트 영역 (x, y, r)을 월드 크기로 정규화해 FFloat16 배열로 1 × 3N 텍스처에 기록하고, 머티리얼이 N개의 원을 직접 그림" />
 
 - <strong>퀘스트 위치를 아이콘 위젯으로 하나씩 표시하면, 표시 대상이 늘어날수록 위젯 비용도 함께 늘어나는 구조</strong>
-- Quest Data를 미니맵 머티리얼에서 직접 표시해, 별도 아이콘 위젯 없이 영역을 제공하여 표시 대상이 늘어도 위젯 비용이 늘지 않는 구조
+- Quest Data를 미니맵 머티리얼에서 직접 그려, 표시 대상이 늘어도 위젯 비용은 그대로
 - <strong>퀘스트 좌표를 1줄짜리 R16F 텍스처로 인코딩</strong>
   - 퀘스트 종류별로 (X, Y, 반경)을 정규화해 float16 배열로 만들고, 임시 텍스처에 복사해 머티리얼에 전달
 
@@ -164,3 +164,12 @@ images:
   - Region 에셋은 월드맵 · 미니맵 이미지를 `TSoftObjectPtr`로만 들고, 해당 Region을 열 때 로드
 
 <div id="case-dungeon" class="case-anchor"></div>
+
+### 맵 뷰어 — View 공유 · Strategy 교체
+
+<img class="diagram" src="/images/diagrams/mapdesign-strategy.svg" alt="맵 뷰어 Strategy 구조: UWorldMapScreen이 Region과 EMapViewerType을 지정해 URegionMapWidget을 갱신하고, 공유 View인 URegionMapWidget이 타입에 맞는 UMapViewerStrategy를 사용. UWorldMapViewerStrategy는 확대 · 드래그 허용, UDungeonMapViewerStrategy는 고정 배율 · 정보 패널" />
+
+- 줌 · 드래그 · 아이콘 · 입력(공통)과 데이터 소스 · 목록 · 상호작용(타입별)이 한 위젯에 섞여 있어, 던전 전용 맵을 추가하려면 같은 맵 View를 복제해야 했음
+- <strong>View는 공유</strong> — 줌 · 드래그 · 아이콘 · 입력은 `URegionMapWidget` 하나에서 처리
+- <strong>달라지는 규칙만 Strategy로 분리</strong> — 데이터 소스 선택 · 목록 구성 · 상호작용 규칙은 `UMapViewerStrategy`가 담당
+- 월드맵(확대 · 드래그 허용)과 던전맵(고정 배율 · 정보 패널)을 각각 Strategy로 구현하고, 화면이 `EMapViewerType`으로 선택 → View 수정 없이 Strategy 추가만으로 던전맵 지원
