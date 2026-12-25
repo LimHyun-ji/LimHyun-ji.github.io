@@ -89,7 +89,7 @@ images:
 
 ### 미니맵 퀘스트 표시 — 머티리얼 직접 렌더
 
-<img class="diagram fig" src="/images/diagrams/fig-quest.png" alt="퀘스트 R16F 텍스처 인코딩: 퀘스트 영역 (x, y, r)을 월드 크기로 정규화해 FFloat16 배열로 1 × 3N 텍스처에 기록하고, 머티리얼이 N개의 원을 직접 그림" />
+<img class="diagram fig" src="/images/diagrams/fig-quest.png" alt="퀘스트 R16F 텍스처 인코딩: 퀘스트 영역 (x, y, r)을 월드 크기로 정규화해 FFloat16 배열로 3N × 1 텍스처에 기록하고, 머티리얼이 N개의 원을 직접 그림" />
 
 - <strong>퀘스트 위치를 아이콘 위젯으로 하나씩 표시하면, 표시 대상이 늘어날수록 위젯 비용도 함께 늘어나는 구조</strong>
 - Quest Data를 미니맵 머티리얼에서 직접 표시해, 별도 아이콘 위젯 없이 영역을 제공하여 표시 대상이 늘어도 위젯 비용이 늘지 않는 구조
@@ -97,7 +97,7 @@ images:
   - 퀘스트 종류별로 (X, Y, 반경)을 정규화해 float16 배열로 만들고, 임시 텍스처에 복사해 머티리얼에 전달
 
   ```cpp
-  // 퀘스트 원 (x, y, r)을 정규화해 R16F 1 × N 텍스처로 패킹 → 머티리얼이 개수만큼 순회
+  // 퀘스트 원 (x, y, r)을 정규화해 R16F 3N × 1 텍스처로 패킹 → 머티리얼이 개수만큼 순회
   TArray<FFloat16> Packed;
   for (const FQuestArea& Q : Quests)
       Packed.Append({ (Q.X - Origin.X) / Size.X, (Q.Y - Origin.Y) / Size.Y, Q.Radius / Size.X });
@@ -115,7 +115,7 @@ images:
 
 ### 월드맵 입력 — InputProcessor 확대/드래그
 
-<img class="diagram" src="/images/diagrams/worldmap-input.svg" alt="월드맵 입력 흐름: FSlateApplication에 등록한 FWidgetInputProcessor가 터치 · 마우스를 판별해 OnZoom(핀치 거리 변화 · 휠), OnDrag(한 손가락 · 마우스 누름 이동), OnClick(이동 8 이하 · 핀치 아님)으로 전달하고, URegionMapWidget의 Zoom · Drag가 GetAdjustMapPos로 이동 범위를 Clamp한 뒤 SetAdjustMapPos가 Tick마다 RenderTranslation · Scale을 보간" />
+<img class="diagram" src="/images/diagrams/worldmap-input.svg" alt="월드맵 입력 흐름: FSlateApplication에 등록한 FWidgetInputProcessor가 터치 · 마우스를 판별해 OnZoom(핀치 거리 변화 · 휠), OnDrag(한 손가락 · 마우스 누름 이동), OnClick(이동 8px 미만 · 핀치 아님)으로 전달하고, URegionMapWidget의 Zoom · Drag가 GetAdjustMapPos로 이동 범위를 Clamp한 뒤 SetAdjustMapPos가 Tick마다 RenderTranslation · Scale을 보간" />
 
 - 모바일과 PC를 <strong>모두 대응</strong>하기 위해 <strong>InputProcessor 기반</strong>으로 설계
 - 플랫폼별 입력 분기를 입력 처리 계층으로 일원화해 <strong>확대 · 드래그</strong> 조작 제공
@@ -136,7 +136,7 @@ images:
   ```
 
 - <strong>클릭과 드래그 · 핀치 구분</strong>
-  - 누른 위치에서 일정 거리(8) 이상 움직였거나 핀치 중이었다면 클릭으로 처리하지 않음
+  - 누른 위치에서 8px 이상 움직였거나 핀치 중이었다면 클릭으로 처리하지 않음
 - <strong>드래그 범위 제한 — 줌 · DPI 기준</strong>
   - 뷰포트 픽셀을 슬레이트 단위로 환산한 뒤, 현재 줌에서 맵이 화면 밖으로 넘친 만큼만 이동을 허용
 
