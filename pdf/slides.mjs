@@ -504,23 +504,14 @@ export const VERSIONS = [
     key: '7_unreal_core', file: '임현지_포트폴리오_UE5_클라이언트_압축',
     label: 'Client · Unreal Engine', title: 'UE5 클라이언트',
     role: '알트나인 · SOL: enchant (UE5 MMORPG) · 2023.01 — 현재',
-    pitch: 'UE5 MMORPG를 출시하고 라이브 운영에 참여하고 있습니다. 전투 동기화, 에디터 툴, 성능 최적화 사례 13개를 담았습니다.',
+    pitch: 'UE5 MMORPG를 출시하고 라이브 운영에 참여하고 있습니다. 전투 동기화, 에디터 툴, 성능 최적화 사례 12개를 담았습니다.',
     focus: ['네트워크 동기화', '엔진 툴 확장', '퍼포먼스 최적화', 'World Partition'],
-    slides: ['slate', 'areaPipe', 'sync', 'hit', 'vdmodule', 'notify', 'areaVis', 'lod', 'transition', 'network', 'obtain',
+    slides: ['slate', 'areaPipe', 'sync', 'hit', 'vdmodule', 'notify', 'areaVis', 'transition', 'network', 'obtain',
       'quest', 'dragclamp'],
-    groups: [{ title: '핵심 사례', n: 5 }, { title: '에디터 기능', n: 2 }, { title: '외형 비용 절감', n: 2 }, { title: '통신 · 연출 안정화', n: 2 },
+    groups: [{ title: '핵심 사례', n: 5 }, { title: '에디터 기능', n: 2 }, { title: '외형 로드 · 통신 · 연출', n: 3 },
       { title: '월드맵 · 미니맵', n: 2 }],
-    // 압축판은 한 장에 한 문제만 — 정렬 키 · FX · 채팅 링크는 다른 버전에만 남긴다
+    // 측정값이 없는 lod(파츠 숨김)는 압축판에서 제외. 압축판은 한 장에 한 문제만 — 채팅 링크는 다른 버전에만 남긴다
     overrides: {
-      lod: {
-        title: '원거리 Entity의 파츠 숨김',
-        toc: 'LOD별 파츠 숨김',
-        thesis: '캐릭터가 멀어지면 몸통 LOD를 기준으로 그릴 파츠 수를 줄임',
-        problem: '원거리 Entity도 분리된 파츠(Master, Face, Torso, Helmet)를 모두 그림',
-        cause: '거리와 관계없이 모든 파츠를 표시하는 구조',
-        solution: SLIDES.lod.solution.slice(0, 2),
-        result: 'LOD 2 이상에서 그리는 파츠가 플레이어 캐릭터는 1개(Face), 갑옷은 2개(Helmet, Face) 줄어듦',
-      },
       network: { solution: SLIDES.network.solution.slice(0, 4) },
     },
   },
