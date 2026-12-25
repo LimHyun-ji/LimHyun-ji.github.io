@@ -41,6 +41,7 @@ tags: ["런타임 아키텍처", "메모리 최적화", "렌더링"]
 - 외형 하드코딩 배제 → 데이터(VisualGameData)로 모듈을 생성·적용하는 데이터 주도 구조
 - 모든 Entity 공통 단일 컴포넌트(`UVisualDataModuleComponent`)가 로드·적용·정리를 담당
 - 전투 액션(몽타주 · ActionNotify)은 [전투 시스템 페이지](/projects/combat/), 에디터 저작 툴 · 데이터 export는 [VisualData 에디터 & Commandlet 페이지](/projects/visualdata-editor/)에서 다룹니다
+- 외형 데이터가 지정하는 **스텐실 값 체계**는 [렌더링 페이지](/projects/rendering/#case-stencil)에서 다룹니다
 
 <img class="diagram" src="/images/diagrams/visualdata-flow.svg" alt="VisualData 구성 구조: VisualGameData→UVisualDataModuleComponent(파츠 맵·현재 모듈 보유)→FVisualDataModuleBase 상속(PC·NPC·Spirit·Item·FieldObject·Totem)→FPCModuleAttachment 소켓 부착" />
 
